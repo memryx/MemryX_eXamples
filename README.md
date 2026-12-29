@@ -73,6 +73,10 @@ git clone --recursive https://github.com/memryx/memryx_examples.git
 Open the example you are interested in and follow the installation and run instructions in its `README.md`.
 
 
+### Windows runtime troubleshooting
+
+If an example starts but the MXA path is unavailable, verify the Windows manager service and actual device detection before assuming a full system reboot is needed. Follow the version-appropriate [Windows runtime guide](https://developer.memryx.com/get_started/install_windows.html). In a maintenance window, the [optional Windows MXA Manager recovery example](runtime_utilities/windows_manager_recovery/README.md) shows how to inspect and restart only the documented manager service with workload-stop confirmation and before/after process verification. Device detection and successful inference are separate checks. See [discussion #18](https://github.com/memryx/MemryX_eXamples/discussions/18) for the original troubleshooting request.
+
 ## Explore the Examples
 
 > [!NOTE]
