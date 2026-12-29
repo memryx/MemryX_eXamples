@@ -62,7 +62,7 @@ A device listing is not a completed inference. Run an appropriate known-good, SD
 
 ## Observed motivation and validation
 
-In one Windows SDK 2.1 troubleshooting session, a manual service-only restart changed the manager PID and reduced its observed thread count from 4,133 to 11. The accelerator returned to a ready device state; a legacy native inference path still timed out. These observations motivated distinguishing manager recovery from inference health. They do **not** establish a thread-leak diagnosis, universal threshold, or a fix for all workloads. This new helper was not the tool that performed that recovery.
+In one Windows SDK 2.1 troubleshooting session, a manual service-only restart changed the manager PID and reduced its observed thread count from 4,133 to 11. The accelerator returned to a ready device state; a legacy native inference path still timed out. In the same session, the official SDK benchmark in shared mode connected to all four chips but completed zero frames during a bounded 20-second check. These observations motivated distinguishing manager recovery from inference health. They do **not** establish a thread-leak diagnosis, universal threshold, or a fix for all workloads. This new helper was not the tool that performed that recovery.
 
 This continues the original public [Windows manager-boundary troubleshooting request, discussion #18](https://github.com/memryx/MemryX_eXamples/discussions/18) and its [public companion notes](https://github.com/grtninja/mx3-public-shim/blob/eeed56e2447adc5a26d306bb6d21619bb6d962f2/contrib/memryx/MemryX_eXamples_COMPANION_PR_CANDIDATE.md). The notes are background evidence only; the example does not import or require the shim.
 
@@ -82,4 +82,4 @@ The helper's complete elevated live-restart path still needs a controlled mainte
 - [Microsoft Win32_Service](https://learn.microsoft.com/windows/win32/cimwin32prov/win32-service): service process identity and state.
 - [Microsoft Get-NetTCPConnection](https://learn.microsoft.com/powershell/module/nettcpip/get-nettcpconnection): established TCP connection inspection.
 
-This example is original MIT-licensed PowerShell source. No third-party code, SDK binaries, models, or other third-party assets are redistributed; the installed Windows and MemryX tools remain subject to their own terms.
+This example is original MIT-licensed PowerShell source. No third-party code, SDK binaries, models, or other third-party assets are redistributed.
