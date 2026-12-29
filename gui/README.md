@@ -87,6 +87,10 @@ The launcher can start an example, but each example may still require its own:
 
 If an example fails to run, open that example’s README and verify that all prerequisites have been completed.
 
+### Example opens, but MXA inference is unavailable on Windows
+
+A running browser launcher or demo process does not establish that the MXA hardware path is working. For an already-installed Windows runtime, first check the version-appropriate [MemryX runtime documentation](https://developer.memryx.com/get_started/install_windows.html) and verify the `MxaManagerSvc` service and device detection. Do not restart the manager while any local or remote SDK workload is active. The [Windows MXA Manager recovery example](../runtime_utilities/windows_manager_recovery/README.md) provides a read-only inspection and an optional, explicit manager-only restart with operator confirmation. After a restart, check actual device detection and then rerun a known-good example; a new service PID alone does not establish working inference. See [discussion #18](https://github.com/memryx/MemryX_eXamples/discussions/18).
+
 ### Browser does not open automatically
 
 If the launcher does not open a browser window automatically, open the following URL manually:
