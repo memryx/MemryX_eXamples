@@ -88,6 +88,47 @@ class Tests(unittest.TestCase):
         self.assertIsNone(one["rejection_rate"])
         self.assertEqual(one["target_calls"], 1)
 
+    @torch.inference_mode()
+    def test_partial_borrow_advances_state_before_third_prediction(self):
+        # Manually advance the native head along a deliberately non-native second ID.
+        hidden = self.base(input_ids=self.runner._tensor(self.prompt), use_cache=False).last_hidden_state
+        bonus = self.runner._predict(hidden[:, -1:])[0]
+        aligned = self.prompt[1:] + [bonus]
+        cache = DraftCache()
+        first_state = self.mtp(self.base, self.runner._tensor(aligned), hidden, cache)[:, -1:]
+        first = self.runner._predict(first_state)[0]
+        second_state = self.mtp(self.base, self.runner._tensor([first]), first_state, cache)
+        borrowed = (self.runner._predict(second_state)[0] + 1) % self.base.config.vocab_size
+        third_state = self.mtp(self.base, self.runner._tensor([borrowed]), second_state, cache)
+        third = self.runner._predict(third_state)[0]
+
+        def propose(seq, _):
+            return [first, borrowed] if len(seq) == len(self.prompt) + 1 else []
+
+        calls = []
+
+        def observe(module, args):
+            _, ids, state, cache = args
+            calls.append((len(cache), ids[0].tolist(), state.clone()))
+
+        hook = self.mtp.register_forward_pre_hook(observe)
+        try:
+            result = self.runner.generate(self.prompt, 5, "cascade", propose, depth=3, eos_ids=[])
+        finally:
+            hook.remove()
+        target = self.runner.generate(self.prompt, 5, eos_ids=[])
+        self.assertEqual(result["token_ids"], target["token_ids"])
+        self.assertEqual(result["target_calls"], target["target_calls"])
+        self.assertEqual(result["mtp_calls"], len(calls))
+        n = len(self.prompt)
+        self.assertEqual(
+            [(pos, ids) for pos, ids, _ in calls[:3]],
+            [(0, aligned), (n, [first]), (n + 1, [borrowed])],
+        )
+        torch.testing.assert_close(calls[2][2], second_state)
+        self.assertEqual(result["steps"][0]["draft_ids"], [first, borrowed, third])
+        self.assertEqual(result["steps"][0]["subdraft_forwarded"], 1)
+
     def test_accepted_suffix_replaces_mtp_work(self):
         # Artificial perfect draft boundary test. No benchmark uses this.
         with torch.no_grad():

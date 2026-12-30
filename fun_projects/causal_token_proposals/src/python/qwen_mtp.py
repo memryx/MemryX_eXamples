@@ -358,6 +358,12 @@ class QwenRunner:
                             borrowed += 1
                             if t in eos:
                                 break
+                if borrowed and len(draft) < budget and draft[-1] not in eos:
+                    # The cache still ends at the confirmed prefix. Advance through
+                    # each skipped input before the loop consumes the last borrowed ID.
+                    for token in draft[:-1]:
+                        dh = self.mtp(self.target, self._tensor([token]), dh, cache)
+                        counts["mtp_calls"] += 1
                 while len(draft) < budget and draft[-1] not in eos:
                     dh = self.mtp(self.target, self._tensor(draft[-1:]), dh, cache)
                     draft.extend(self._predict(dh))
