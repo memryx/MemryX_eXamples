@@ -1,0 +1,171 @@
+{
+  "example": "3 x 256 causal proposals",
+  "target": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "tokenizer_sha256": "5f9e4d4901a92b997e463c1f46055088b6cca5ca61a6522d1b9f64c4bb81cb42",
+    "precision": "native BF16 + 48 FP32 GatedDeltaNet tensors",
+    "hardware": "one RTX 4060 Ti 16 GiB, one four-chip MX3",
+    "license": "Apache-2.0"
+  },
+  "protocol": {
+    "mode": "stock greedy",
+    "seed": 630,
+    "limit": 24,
+    "depth": 2,
+    "indices": [
+      0,
+      4,
+      8,
+      12,
+      16,
+      20
+    ],
+    "first": "one disjoint first request excluded from warm totals",
+    "batch": 1
+  },
+  "learned": {
+    "parameters": 394432,
+    "epochs": 6,
+    "selected_epoch": 2,
+    "training_positions": 4986,
+    "calibration_positions": 639,
+    "sha256_onnx": "9b7f1455e19f9637197b653c98d7121967e4564edc83b8979bd623fb5bf31ae8",
+    "sha256_dfp": "2ac8eca96bb30159f3a0655779cb6ed364a0f2adbbf1ef54ef1cad6a543b4741",
+    "compiler": "mx_nc 2.1.0, -c 4 -v --sim_dfp",
+    "format": "6.1, BF16 input packing, GBFloat80 output packing",
+    "hardware_section": {
+      "bytes": 431665,
+      "sha256": "36bc43b51d49d30a7ef1a3025f03e4861220aa0498ee49bb471890ae115876ce"
+    },
+    "rebuilt_same_hardware_section": true,
+    "rebuilt_same_container": false
+  },
+  "native": {
+    "scope": "One prior device run, ordered input frames from an independent causal capture",
+    "method": "Windows SDK 2.1 C++ MxAcclMT in shared mode through an existing native host",
+    "controls": 2,
+    "before_after_equal": true,
+    "completed": 65,
+    "fallback": false,
+    "proposal_frames": 63,
+    "float32_bytes_per_direction": 3072,
+    "sdk_ms": {
+      "n": 63,
+      "p50": 1.0,
+      "p95": 124.9621599999998,
+      "total": 873.4184
+    },
+    "full_host_call_ms": {
+      "n": 63,
+      "p50": 54.427299997769296,
+      "p95": 195.31385991722328,
+      "total": 3979.3469003634527
+    },
+    "top1_matches": 187,
+    "rankings": 189,
+    "mean_cosine": 0.9999917149543762,
+    "max_abs": 0.09181690216064453,
+    "matches_per_horizon": [
+      63,
+      62,
+      62
+    ]
+  },
+  "target_replay": {
+    "scope": "New stock Qwen and embedded MTP verification using the recorded physical scores",
+    "original_ids_equal": true,
+    "identical_causal_inputs": true,
+    "first_frames": 10,
+    "warm_frames": 53,
+    "warm_mtp_first_agreements": 9,
+    "learned_offered": 8,
+    "learned_accepted": 4,
+    "accepted_learned_ids": [
+      198,
+      198,
+      328,
+      220
+    ],
+    "proposed": 106,
+    "accepted": 79,
+    "target_calls": 140,
+    "mtp_calls": 98,
+    "generated": 140,
+    "live_device_tokens_s": null
+  },
+  "reproduction": {
+    "teacher_states": 5841,
+    "bitwise_equal_weights_and_onnx": true,
+    "matched_prefixes": 63,
+    "identical_features": true,
+    "consumed": 63,
+    "rows": 35,
+    "all_equal": true,
+    "live_device": false
+  },
+  "reference": {
+    "scope": "Separate run of the example CPU backend with capture and GPU target. No device calls.",
+    "rows": 28,
+    "all_equal": true,
+    "warm": {
+      "cpu+mtp": {
+        "prompts": 6,
+        "generated": 140,
+        "target_calls": 140,
+        "mtp_calls": 98,
+        "proposed": 106,
+        "accepted": 79,
+        "subdraft_forwarded": 8,
+        "subdraft_accepted": 4,
+        "tokens_per_second": 9.240240070566868,
+        "ttft_ms_p50": 321.3319999631494,
+        "step_ms_p50": 240.43845012784004,
+        "step_ms_p95": 349.9666749848984
+      },
+      "mtp": {
+        "prompts": 6,
+        "generated": 140,
+        "target_calls": 140,
+        "mtp_calls": 105,
+        "proposed": 105,
+        "accepted": 81,
+        "subdraft_forwarded": 0,
+        "subdraft_accepted": 0,
+        "tokens_per_second": 8.878320024100917,
+        "ttft_ms_p50": 328.5012999549508,
+        "step_ms_p50": 256.8526999093592,
+        "step_ms_p95": 368.6669949907809
+      },
+      "ngram+mtp": {
+        "prompts": 6,
+        "generated": 140,
+        "target_calls": 140,
+        "mtp_calls": 99,
+        "proposed": 106,
+        "accepted": 80,
+        "subdraft_forwarded": 7,
+        "subdraft_accepted": 4,
+        "tokens_per_second": 9.522382785945453,
+        "ttft_ms_p50": 342.58229995612055,
+        "step_ms_p50": 244.9166001752019,
+        "step_ms_p95": 362.875790009275
+      },
+      "target": {
+        "prompts": 6,
+        "generated": 140,
+        "target_calls": 140,
+        "mtp_calls": 0,
+        "proposed": 0,
+        "accepted": 0,
+        "subdraft_forwarded": 0,
+        "subdraft_accepted": 0,
+        "tokens_per_second": 10.086071217302733,
+        "ttft_ms_p50": 384.32854996062815,
+        "step_ms_p50": 84.06975003890693,
+        "step_ms_p95": 114.75672991946337
+      }
+    }
+  },
+  "caveat": "The standalone host was built and loaded separately. The original hardware run used an existing host. The capture and replay paths were retested with its ordered scores. No end-to-end device speedup is claimed."
+}
