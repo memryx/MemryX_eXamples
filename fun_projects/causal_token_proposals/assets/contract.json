@@ -1,0 +1,7 @@
+{
+  "description": "Unit fixture only. State element j is float32(j % 7 - 3) for 0 <= j < 2560.",
+  "prefix": [301, 44, 702, 11],
+  "feature_sha256_le": "80829b3d16ee44f1efe979101b050b415de691f4060e8760955ac268132b23f5",
+  "copy_test": [101, 102, 19, 20, 27, 101, 102],
+  "copy_answer": [19, 20, 27]
+}
